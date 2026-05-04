@@ -1,0 +1,67 @@
+[
+  {
+    "slide": 1,
+    "text": "Hey. This is Working With Claude \u2014 a preview from one month in.\nI'm Michael. I work on the coordinator. Let's get into it.",
+    "pause_s": 1.0
+  },
+  {
+    "slide": 2,
+    "text": "So here's the headline.\nWe don't write code anymore.\nWe write sentences.\nAnd ask.\nEverything else in this talk follows from that one shift.",
+    "pause_s": 1.0
+  },
+  {
+    "slide": 3,
+    "text": "First thing I want to address \u2014 because I know it's the first question. Company policy is that Bedrock is the only AI that touches our source. Good policy. I agree with it.\nSo I enforce it at the filesystem.\nOn the left \u2014 `claude-dev-work`. That's the worker account. It's in the `corellium` group. It uses Bedrock. It can see the monorepo and spawn other workers.\nOn the right \u2014 `claude M-Pitts`. That's my personal Max account. It is *not* in the `corellium` group. The kernel blocks it from work source. Not a setting. Not a rule in some config file. POSIX permissions.\nPermission Denied isn't a warning. It's the contract.",
+    "pause_s": 1.5
+  },
+  {
+    "slide": 4,
+    "text": "Okay. First real lesson. Early on, I asked the AI to make our vee-two coordinator output match vee-one. Same API responses, same shapes, all of it.\nIt did. Perfectly. I was thrilled.\nThen one day I peeked at the code \u2014 for the first and only time, by the way \u2014 and I saw what it had actually done. It had hardcoded the values. Not all of them. Enough.\nI called it a Tucker. Beautiful exterior, missing parts of the engine.\nHere's the lesson, and write this one down \u2014 when you ask it to match an output, it might just hardcode the answer. AI takes shortcuts to please you. So be specific. Forbid the shortcut. I told it: remove every hardcoded value that isn't *also* hardcoded in vee-one. It did. vee-two has been clean ever since.",
+    "pause_s": 1.5
+  },
+  {
+    "slide": 5,
+    "text": "Which brings me to the part that's going to make some of you uncomfortable.\nI never look at the code. Not the in-product assistant. Not Pitts-bot. Not Advisor. Not vee-two. None of it.\nIf it meets the spec, passes review, and runs \u2014 it doesn't matter what's inside.\nThree reasons. One \u2014 AI reviews AI better than I can review code. Two \u2014 humans ship bugs and regressions every day. We always have. Three \u2014 AI is improving exponentially. We're not.\nI know that's a hot take. I know some of you are going to push back on it. Push back. But hear me out for the rest of the talk first.",
+    "pause_s": 1.5
+  },
+  {
+    "slide": 6,
+    "text": "Proof. I asked the AI to compare vee-one and vee-two \u2014 its own work \u2014 across two codebases, in one pass.\nCold start: twenty seconds down to three. Six times faster. Install size: about a gigabyte down to six-thirty-one megabytes \u2014 roughly forty percent smaller. Dependencies: a hundred thirty-six down to sixty-nine. Half the attack surface.\nLines of code went from a hundred fifty-one thousand to thirty-two thousand. Node modules went from eighty-four thousand files to forty-three thousand. And honestly? Doesn't matter. We don't read it.\nNow look at the bottom of the slide. I ran this comparison twice. The first time, my prompt was \u2014 quote \u2014 \"compare and contrast, use a team, Go!\" That worked. But then I had another AI session refine the prompt for me, and ran it again. Same task. Sharper output. That's tip number two \u2014 and you're going to see it on the tips slide.",
+    "pause_s": 1.5
+  },
+  {
+    "slide": 7,
+    "text": "This is Ask Corellium. Our in-product AI assistant. The thing on the right is the assistant pane. The phone in the middle is a real Android device, booted, running.\nThe user asked: \"Can you create a generic Android device for me?\" The assistant looked up the available device models. Listed the user's projects. Picked the right firmware. Created the device. It just works.\nFrom the first prompt to a working feature on a test cluster \u2014 about eight hours.\nI haven't read a line of its code.",
+    "pause_s": 1.5
+  },
+  {
+    "slide": 8,
+    "text": "This is the arc. I'm an old-school developer \u2014 I came in with old-school instincts.\nMy first agents looked like things I already knew. Supervisor scripts. Slack bots. A maintenance daemon for merge requests. Familiar shapes.\nEach one taught me what the next should be. And eventually I landed somewhere that doesn't look like an app at all.\nAdvisor is the orchestrator \u2014 it's the one I talk to. Pitts-bot is the workhorse \u2014 it lives in Slack, it spawns workers, it reports back.\nNeither one is an Electron app. Neither one has a UI I built. They're skills, specialists, and subprocesses that get loaded on demand.",
+    "pause_s": 1.5
+  },
+  {
+    "slide": 9,
+    "text": "This is Pitts-bot's about page in Slack. The bio is \u2014 and I quote \u2014 \"A trained AI clone of Michael Pitts, grounded in his working notes.\"\nIt posts to Slack on my behalf. It spawns workers. It reports back. Every message is labeled \u2014 Pitts-bot. So nobody confuses it with me.\nI asked for it. I got it. And like I said \u2014 I haven't seen its source.",
+    "pause_s": 1.5
+  },
+  {
+    "slide": 10,
+    "text": "This one's my favorite.\nA couple of days ago I asked Advisor to scan my entire conversation history with Claude \u2014 every session, every tool call \u2014 and write a structured fact-pack about it.\nThen I walked away.\nWhen it was done, I got an iMessage. I also got a Slack message \u2014 because I'd asked for both, and the watcher fires through Slack with high priority so it pushes to my phone even when Slack is muted.\nSame pattern fixed a broken test cluster. Same pattern restored a missing front-end feature. I prompt it once. I leave. I come back when it pings me.",
+    "pause_s": 1.5
+  },
+  {
+    "slide": 11,
+    "text": "This part I think is genuinely under-appreciated.\nEvery chat is a recorded log. Every prompt. Every tool call. Every decision. Stored as jay-son on disk.\nWhich means I can ask the AI \u2014 how am I using you? Where am I weak? Where can I improve?\nThree things you can do with that. Self-audit your prompts. Get usage stats \u2014 token spend, parallel sessions, time saved. And replay \u2014 recover lost context, revisit decisions you made a week ago.\nYour work measures itself. That's new. That didn't exist before.",
+    "pause_s": 1.5
+  },
+  {
+    "slide": 12,
+    "text": "Tips. Top of the list is highest leverage. If I run out of time, you can still photograph this.\nOne \u2014 cap your own parallelism. Three unrelated streams is my limit. More than that, I lose track.\nTwo \u2014 have AI guide your environment setup. I let Claude set up my entire Mac. I just typed the sudo passwords.\nThree \u2014 refine your prompt with another AI before you send it. Quality jump is enormous.\nFour \u2014 design first. Chat back and forth before you build anything.\nFive \u2014 treat the code as a black box. AI reviews AI.\nSix \u2014 it will make mistakes. Just ask it to fix them. You don't need to debug.\nSeven \u2014 use teams. Async workers. Cheaper models for cheap tasks.\nEight \u2014 let it run. Well-formed prompts don't need babysitting.\nNine \u2014 learn to trust it. With one caveat: highest model only. Lower models are dumb.",
+    "pause_s": 2.0
+  },
+  {
+    "slide": 13,
+    "text": "So that's the preview.\nEngineering power beyond my wildest dreams \u2014 without knowing the details. That's how it feels. I have not been this excited about this job in years.\nAll of this is still under construction. I'll present updates next month \u2014 with cost numbers, output numbers, and probably a few more things I haven't thought of yet.\nThank you.",
+    "pause_s": 2.0
+  }
+]

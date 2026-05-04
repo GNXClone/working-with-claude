@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.video-work/
+.DS_Store
+working-with-claude.pptx
+*.pyc
